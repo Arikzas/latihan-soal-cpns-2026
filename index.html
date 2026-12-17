@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Simulasi SKD CPNS 2026</title>
+    <meta name="claude:search"
+        content="Simulasi ujian SKD CPNS 2026 berisi 110 soal latihan TWK, TIU, dan TKP. Kerjakan dengan pengatur waktu 100 menit, lalu lihat nilai, status ambang batas, dan pembahasan kunci. Mirip tryout CAT.">
+    <style>
+        :root {
+            --bg: #eef2f7;
+            --card: #fff;
+            --ink: #14233b;
+            --mut: #5a6a82;
+            --line: #cfd8e6;
+            --pri: #17468f;
+            --on: #fff;
+            --flag: #f2b705;
+            --ok: #16704a;
+            --no: #b3261e;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) {
+                --bg: #0e1626;
+                --card: #172238;
+                --ink: #e8eefb;
+                --mut: #9fb0cc;
+                --line: #2d3c59;
+                --pri: #8ab4ff;
+                --on: #0e1626;
+                --ok: #6fd3a5;
+                --no: #ff9b92;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme=dark] {
+            --bg: #0e1626;
+            --card: #172238;
+            --ink: #e8eefb;
+            --mut: #9fb0cc;
+            --line: #2d3c59;
+            --pri: #8ab4ff;
+            --on: #0e1626;
+            --ok: #6fd3a5;
+            --no: #ff9b92;
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.55 system-ui, sans-serif
+        }
+
+        main {
+            max-width: 760px;
+            margin: auto;
+            padding: 16px
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            line-height: 1.2
+        }
+
+        .box {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 16px;
+            margin: 12px 0
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: 1px solid var(--pri);
+            background: var(--card);
+            color: var(--pri);
+            border-radius: 6px;
+            padding: 9px 16px
+        }
+
+        button.p {
+            background: var(--pri);
+            color: var(--on)
+        }
+
+        button:focus-visible {
+            outline: 3px solid var(--flag);
+            outline-offset: 2px
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .sp {
+            justify-content: space-between
+        }
+
+        .top {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            background: var(--bg);
+            padding: 8px 0;
+            border-bottom: 2px solid var(--pri);
+            z-index: 2
+        }
+
+        #t {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums
+        }
+
+        .opt {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0;
+            border-color: var(--line);
+            color: var(--ink)
+        }
+
+        .opt b {
+            flex: none;
+            width: 28px;
+            height: 28px;
+            border: 2px solid var(--pri);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: .85rem
+        }
+
+        .opt.s {
+            border-color: var(--pri)
+        }
+
+        .opt.s b {
+            background: var(--pri);
+            color: var(--on)
+        }
+
+        .nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+            gap: 6px
+        }
+
+        .nav button {
+            padding: 6px 0;
+            border-color: var(--line);
+            color: var(--ink)
+        }
+
+        .nav .a {
+            background: var(--pri);
+            color: var(--on)
+        }
+
+        .nav .f {
+            background: var(--flag);
+            color: #14233b
+        }
+
+        .nav .c {
+            outline: 3px solid var(--ink)
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        td,
+        th {
+            padding: 8px 4px;
+            border-bottom: 1px solid var(--line);
+            text-align: left
+        }
+
+        .ok {
+            color: var(--ok);
+            font-weight: 700
+        }
+
+        .no {
+            color: var(--no);
+            font-weight: 700
+        }
+    </style>
+</head>
+
+<body>
+    <main id="m"></main>
+    <script>
+        const Q = [["Pancasila sebagai dasar negara tercantum dalam Pembukaan UUD 1945 alinea ke-", "satu", "dua", "tiga", "empat", "lima"], ["Sidang pertama BPUPKI membahas", "rancangan dasar negara", "pemilihan presiden", "pembagian provinsi", "susunan kabinet", "pembentukan tentara"], ["Soekarno menyampaikan pidato tentang Pancasila pada", "29 Mei 1945", "1 Juni 1945", "22 Juni 1945", "17 Agustus 1945", "18 Agustus 1945"], ["Musyawarah untuk mengambil keputusan mencerminkan sila ke-", "1", "2", "3", "4", "5"], ["Menghormati hak orang lain dan tidak bergaya hidup boros merupakan pengamalan sila ke-", "1", "2", "3", "4", "5"], ["Piagam Jakarta dirumuskan oleh", "PPKI", "KNIP", "Panitia Sembilan", "DPR", "Konstituante"], ["UUD 1945 disahkan pada", "1 Juni 1945", "17 Agustus 1945", "18 Agustus 1945", "29 Agustus 1945", "27 Desember 1949"], ["Lembaga yang berwenang mengubah UUD adalah", "DPR", "DPD", "MA", "MPR", "MK"], ["Lembaga yang berwenang menguji undang-undang terhadap UUD adalah", "Mahkamah Konstitusi", "Mahkamah Agung", "Komisi Yudisial", "BPK", "DPR"], ["Menurut Pasal 1 ayat (2) UUD 1945, kedaulatan berada di tangan", "presiden", "rakyat", "MPR", "DPR", "pemerintah"], ["Pasal 27 ayat (2) UUD 1945 menjamin hak atas", "pendidikan", "kebebasan beragama", "pekerjaan dan penghidupan yang layak", "berserikat", "pertahanan negara"], ["Pendidikan diatur dalam UUD 1945 Pasal", "28", "29", "30", "31", "33"], ["Masa jabatan Presiden menurut UUD 1945 adalah", "5 tahun, dapat dipilih kembali sekali", "5 tahun tanpa batas", "6 tahun sekali", "4 tahun dua kali", "7 tahun sekali"], ["Semboyan Bhinneka Tunggal Ika berasal dari kitab", "Negarakertagama", "Sutasoma", "Pararaton", "Arjunawiwaha", "Bharatayuddha"], ["Sumpah Pemuda diikrarkan pada", "20 Mei 1908", "28 Oktober 1928", "10 November 1945", "17 Agustus 1945", "1 Oktober 1965"], ["Organisasi yang kelahirannya diperingati sebagai Hari Kebangkitan Nasional ialah", "Sarekat Islam", "Indische Partij", "Budi Utomo", "PNI", "Perhimpunan Indonesia"], ["Peristiwa Rengasdengklok terjadi karena", "perbedaan pendapat golongan muda dan tua tentang waktu proklamasi", "serangan Sekutu", "penolakan Piagam Jakarta", "pembentukan kabinet", "perundingan dengan Belanda"], ["Konferensi Asia-Afrika 1955 diselenggarakan di", "Jakarta", "Bogor", "Bandung", "Yogyakarta", "Surabaya"], ["Dekret Presiden 5 Juli 1959 antara lain berisi", "pembentukan RIS", "kembali ke UUD 1945", "pemilu langsung", "otonomi daerah", "pembubaran DPD"], ["Bentuk negara Indonesia menurut UUD 1945 adalah", "federasi", "kerajaan", "kesatuan", "konfederasi", "serikat"], ["Sikap yang paling mencerminkan bela negara bagi ASN adalah", "bekerja jujur dan melayani dengan sungguh-sungguh", "memakai seragam", "menghafal lagu wajib", "hanya mengikuti upacara", "menunggu perintah"], ["Dasar hukum hak dan kewajiban warga negara dalam pertahanan dan keamanan adalah Pasal", "26", "29", "30", "32", "34"], ["Sikap yang menunjukkan nasionalisme dalam ekonomi ialah", "menolak semua produk asing", "mengutamakan produk dalam negeri yang bermutu", "menimbun barang", "menghindari pajak", "memakai barang tiruan"], ["Integritas paling tepat diartikan sebagai", "kepintaran berbicara", "keselarasan antara ucapan, tindakan, dan nilai moral", "kepatuhan hanya saat diawasi", "loyalitas pada atasan pribadi", "keberanian mengambil risiko"], ["Nilai dasar ASN BerAKHLAK tidak mencakup", "Akuntabel", "Kompeten", "Harmonis", "Kompetitif", "Adaptif"], ["Bahasa negara Indonesia diatur dalam UUD 1945 Pasal", "35", "36", "36A", "36B", "37"], ["Kalimat yang menggunakan kata baku adalah", "Ijazah itu sudah dilegalisir.", "Jadwal ujian sudah diumumkan.", "Ia membeli obat di apotik.", "Kami mengadakan rapat tehnis.", "Nasehatnya sangat berguna."], ["Gagasan utama paragraf deduktif terletak di", "awal", "tengah", "akhir", "judul", "catatan kaki"], ["Wawasan Nusantara memandang Indonesia sebagai", "kumpulan negara bagian", "satu kesatuan politik, ekonomi, sosial budaya, dan pertahanan keamanan", "wilayah daratan saja", "blok militer", "pasar bebas"], ["Penyebaran hoaks bernuansa SARA terutama mengancam sila ke-", "1", "2", "3", "4", "5"], ["DOKTER : STETOSKOP = PETANI : …", "sawah", "padi", "cangkul", "pupuk", "panen"], ["GURU : SEKOLAH = HAKIM : …", "pengadilan", "hukum", "palu", "terdakwa", "putusan"], ["HAUS : MINUM = LAPAR : …", "nasi", "makan", "kenyang", "dapur", "perut"], ["BENANG : KAIN = KATA : …", "huruf", "bunyi", "kamus", "kalimat", "makna"], ["TERMOMETER : SUHU = BAROMETER : …", "angin", "tekanan udara", "kelembapan", "hujan", "ketinggian air"], ["Semua ASN wajib disiplin. Budi adalah ASN.", "Budi mungkin disiplin", "Budi wajib disiplin", "Semua yang disiplin ASN", "Budi tidak wajib disiplin", "Tidak dapat disimpulkan"], ["Semua mamalia bernapas dengan paru-paru. Sebagian hewan air adalah mamalia.", "Semua hewan air bernapas dengan paru-paru", "Tidak ada hewan air berparu-paru", "Sebagian hewan air bernapas dengan paru-paru", "Semua mamalia hewan air", "Tidak dapat disimpulkan"], ["Jika hujan, jalan basah. Jalan tidak basah.", "Hujan", "Tidak hujan", "Mungkin hujan", "Jalan licin", "Tidak dapat disimpulkan"], ["Jika rajin, Andi lulus. Jika lulus, Andi diangkat. Andi tidak diangkat.", "Andi rajin", "Andi lulus", "Andi tidak rajin", "Andi rajin tetapi gagal", "Tidak dapat disimpulkan"], ["Tidak ada pegawai yang boleh menerima gratifikasi. Rina pegawai.", "Rina boleh menerima", "Rina boleh jika kecil", "Sebagian pegawai boleh", "Rina tidak boleh menerima gratifikasi", "Tidak dapat disimpulkan"], ["A lebih tinggi dari B, C lebih tinggi dari A, D lebih pendek dari B, E lebih tinggi dari C. Yang paling tinggi?", "A", "B", "C", "D", "E"], ["A lebih tinggi dari B, C lebih tinggi dari A, D lebih pendek dari B, E lebih tinggi dari C. Yang paling pendek?", "A", "B", "C", "D", "E"], ["P, Q, R, S mengantre. P paling depan, Q tepat di depan S, R tidak paling belakang. Urutan kedua adalah", "P", "Q", "R", "S", "tidak pasti"], ["Hari ini Rabu. Sepuluh hari lagi adalah", "Jumat", "Sabtu", "Minggu", "Senin", "Kamis"], ["2, 5, 10, 17, 26, …", "35", "36", "37", "38", "39"], ["3, 6, 12, 24, …", "30", "36", "42", "48", "54"], ["1, 1, 2, 3, 5, 8, …", "11", "12", "13", "14", "16"], ["100, 95, 85, 70, …", "50", "55", "60", "45", "40"], ["2, 7, 4, 9, 6, 11, …", "7", "8", "9", "10", "13"], ["15% dari 240 adalah", "24", "30", "32", "36", "40"], ["3/4 + 1/8 =", "4/12", "1/2", "5/8", "3/4", "7/8"], ["0,25 × 0,4 × 200 =", "2", "20", "25", "40", "200"], ["Jika 3x + 7 = 31, maka x =", "6", "7", "8", "9", "12"], ["Rata-rata lima nilai 80. Empat di antaranya 75, 80, 85, 70. Nilai kelima adalah", "80", "85", "88", "90", "95"], ["12 pekerja selesai dalam 10 hari. Dengan 15 pekerja, waktu yang dibutuhkan", "6 hari", "7 hari", "8 hari", "9 hari", "12,5 hari"], ["Jarak 120 km ditempuh 1,5 jam. Kecepatannya (km/jam)", "60", "70", "75", "80", "90"], ["Harga Rp200.000 didiskon 20%, lalu 10% lagi. Harga akhirnya", "Rp140.000", "Rp144.000", "Rp150.000", "Rp160.000", "Rp170.000"], ["Perbandingan uang A : B = 3 : 5, jumlahnya 64 ribu. Selisihnya (ribu)", "8", "12", "16", "24", "40"], ["Barang dibeli Rp400.000 dan dijual Rp460.000. Persentase untung", "6%", "10%", "13%", "15%", "60%"], ["Keliling persegi panjang 48 cm dan panjang dua kali lebar. Luasnya (cm²)", "96", "128", "144", "192", "288"], ["Peluang muncul bilangan prima pada satu lemparan dadu", "1/6", "1/3", "1/2", "2/3", "5/6"], ["▲ ■ ● ▲ ■ …", "▲", "■", "●", "◆", "★"], ["↑ → ↓ ← …", "↑", "→", "↓", "←", "↗"], ["■□□, □■□, □□■, …", "■■□", "□■■", "□□□", "■□□", "■□■"], ["●, ●○, ●○●, ●○●○, …", "●○●○○", "●○●○●", "○●○●○", "●●○●○", "●○○●○"], ["Menjelang jam tutup, seorang warga lansia datang dengan berkas belum lengkap.", "Memintanya datang besok", "Menjelaskan kekurangannya dan membantu sebisanya sesuai aturan", "Menyuruh ke petugas lain", "Menerima berkas tanpa syarat", "Memberi daftar persyaratan"], ["Warga marah karena antrean panjang.", "Menegurnya", "Diam saja", "Memanggil satpam", "Meminta maaf, mendengarkan, lalu menjelaskan solusinya", "Memintanya bersabar"], ["Kerabat meminta didahulukan dalam antrean.", "Menolak dengan sopan dan memintanya ikut antrean", "Mendahulukannya diam-diam", "Melayaninya saat istirahat", "Meminta rekan melayaninya", "Pura-pura tidak melihat"], ["Pemohon memberi amplop setelah dilayani.", "Menerima", "Menerima lalu membagikannya", "Menolak dan menjelaskan bahwa layanan tanpa imbalan", "Menolak tanpa penjelasan", "Meminta disumbangkan"], ["Anda tidak tahu jawaban atas pertanyaan warga.", "Menjawab kira-kira", "Menyuruhnya mencari sendiri", "Mengatakan bukan tugas Anda", "Memberi nomor kantor", "Mencari informasi yang benar lalu menyampaikannya"], ["Penyandang disabilitas kesulitan mencapai loket.", "Menunggu ia meminta bantuan", "Menghampiri, menawarkan bantuan, dan melayani di tempat yang mudah", "Menyuruh satpam saja", "Memintanya membawa pendamping", "Mendahulukan antrean lain"], ["Sistem layanan daring mati.", "Menutup layanan", "Menunggu sistem pulih", "Menyalahkan tim TI", "Mencatat manual sesuai prosedur darurat dan memberi tahu warga", "Melapor ke tim TI"], ["Atasan memberi tugas mendadak saat pekerjaan Anda menumpuk.", "Menyusun prioritas dan mengomunikasikannya kepada atasan", "Menolak", "Mengerjakan asal selesai", "Melimpahkan ke rekan", "Menerima lalu lembur tanpa rencana"], ["Anda menemukan kesalahan pada laporan yang sudah dikirim.", "Diam", "Memperbaiki diam-diam di arsip", "Segera memberi tahu atasan dan mengirim perbaikan", "Menunggu ditegur", "Meminta rekan melapor"], ["Tenggat besok, data dari unit lain belum masuk.", "Menunggu", "Mengarang data", "Melapor bahwa unit lain lalai", "Mengirim laporan tanpa data", "Menghubungi unit itu, membantu bila perlu, dan mengabari atasan"], ["Rekan sering datang terlambat.", "Melaporkannya langsung ke pimpinan", "Mengajaknya bicara secara pribadi", "Membiarkan", "Membicarakannya dengan rekan lain", "Menyindir di rapat"], ["Anda diminta memimpin proyek di bidang yang baru.", "Menolak", "Menerima tanpa persiapan", "Meminta orang lain", "Menerima, mempelajari bidangnya, dan bertanya kepada yang ahli", "Menerima bila dibantu penuh"], ["Usul Anda ditolak dalam rapat.", "Menerima keputusan dan tetap mendukung pelaksanaannya", "Menolak terlibat", "Terus mendebat", "Diam dan kecewa", "Melobi setelah rapat untuk menggagalkannya"], ["Tim Anda gagal mencapai target.", "Menyalahkan anggota", "Mencari alasan luar", "Mengevaluasi bersama dan menyusun perbaikan", "Menurunkan target diam-diam", "Menunggu arahan"], ["Rekan baru kesulitan memahami pekerjaan.", "Menyuruhnya belajar sendiri", "Mengerjakan bagiannya", "Melapor ia tidak mampu", "Memberi buku panduan", "Membimbingnya dengan contoh di sela pekerjaan"], ["Anda berbeda pendapat tajam dengan rekan satu tim.", "Menghindarinya", "Membahas data dan tujuan bersama dengan tenang", "Mengalah terus", "Meminta atasan memutuskan", "Mempertahankan pendapat"], ["Instansi lain mengajak berkolaborasi.", "Mempelajari manfaatnya dan mengusulkannya lewat jalur resmi", "Menolak karena menambah kerja", "Menyetujui sendiri", "Mengabaikan", "Meneruskan surat tanpa catatan"], ["Anda memiliki informasi yang berguna bagi unit lain.", "Menyimpannya", "Menunggu diminta", "Membagikannya lewat saluran yang tepat", "Membagikan ke media sosial", "Menyampaikan hanya ke teman dekat"], ["Mitra kerja terlambat memenuhi kesepakatan.", "Memutus kerja sama", "Mengeluh ke pihak lain", "Membiarkan", "Mengirim teguran keras", "Menanyakan kendala dan menyepakati jadwal baru"], ["Anda menghadiri forum dengan banyak peserta yang belum dikenal.", "Duduk sendiri", "Aktif berkenalan dan bertukar gagasan", "Hanya bicara dengan teman", "Pulang lebih awal", "Menunggu disapa"], ["Ditempatkan di daerah dengan budaya yang berbeda.", "Mempelajari adat setempat dan bergaul dengan warga", "Mempertahankan kebiasaan sendiri", "Membatasi pergaulan", "Meminta pindah", "Mengikuti bila terpaksa"], ["Rekan beribadah saat rapat dijadwalkan.", "Tetap mulai tanpanya", "Memintanya menunda ibadah", "Mengusulkan penyesuaian jadwal", "Membatalkan rapat", "Mengirim notulen kemudian"], ["Rekan diejek karena logat daerahnya.", "Ikut tertawa", "Diam", "Pergi", "Menghibur rekan itu nanti", "Menegur dengan sopan dan mendukung rekan tersebut"], ["Warga kurang lancar berbahasa Indonesia.", "Berbicara lebih keras", "Menggunakan bahasa sederhana atau meminta bantuan penerjemah", "Memintanya membawa keluarga", "Memberi brosur", "Melayani orang lain dulu"], ["Panitia acara kantor hanya melibatkan satu kelompok.", "Membiarkan", "Tidak ikut hadir", "Memprotes di media sosial", "Mengusulkan agar semua unsur dilibatkan", "Mengeluh ke rekan"], ["Tetangga berbeda keyakinan mengadakan hajatan dan butuh bantuan.", "Membantu sebatas yang tidak bertentangan dengan keyakinan Anda", "Menolak", "Menghindar", "Mengirim uang saja", "Membantu bila diminta berkali-kali"], ["Kantor menerapkan aplikasi kerja baru.", "Tetap memakai cara lama", "Menunggu pelatihan", "Mempelajarinya segera dan membantu rekan", "Meminta rekan mengisikan", "Mengkritiknya"], ["Anda menerima pesan berisi tautan mencurigakan atas nama pimpinan.", "Membukanya", "Meneruskan ke rekan", "Menghapus saja", "Membalas meminta penjelasan", "Tidak membukanya, memverifikasi, dan melapor ke tim TI"], ["Beredar berita belum jelas tentang instansi Anda.", "Membagikannya", "Memeriksa sumber resmi dan meluruskan bila perlu", "Mengabaikan", "Berkomentar emosional", "Bertanya di grup"], ["Rekan meminjam kata sandi akun dinas Anda.", "Menolak dan membantu mengurus aksesnya sendiri", "Memberikan", "Memberikan lalu mengganti nanti", "Mengetikkannya untuk dia", "Menolak tanpa penjelasan"], ["Pekerjaan rutin dilakukan manual dan lambat.", "Membiarkan", "Mengeluh", "Mengusulkan otomatisasi dan mengujinya dalam skala kecil", "Langsung mengganti sistem tanpa izin", "Menunggu kebijakan pusat"], ["Anda diminta mengirim data pribadi warga ke pihak luar tanpa surat resmi.", "Mengirim", "Mengirim sebagian", "Menunda tanpa kabar", "Meminta atasan mengirim", "Menolak dan mengarahkan ke prosedur resmi"], ["Anda ingin mengunggah kegiatan kantor ke media sosial pribadi.", "Mengunggah semuanya", "Memastikan tidak ada informasi rahasia dan sesuai aturan", "Mengunggah lalu menghapus bila ditegur", "Tidak peduli privasi orang", "Tidak pernah mengunggah apa pun"], ["Atasan meminta mengubah angka laporan agar terlihat baik.", "Menolak dengan sopan, menjelaskan risikonya, dan menawarkan penyajian yang jujur", "Menuruti", "Menyuruh rekan", "Menuruti sambil mengeluh", "Langsung menyebarkannya ke publik"], ["Anda diberi tugas yang membosankan.", "Menunda", "Mengerjakan seadanya", "Mengerjakannya teliti dan mencari cara agar lebih efisien", "Minta diganti", "Mengerjakan bila sempat"], ["Keperluan pribadi muncul pada jam kerja.", "Pergi diam-diam", "Titip absen", "Menunda semua pekerjaan", "Pergi lalu memberi tahu kemudian", "Meminta izin resmi dan mengatur pekerjaan"], ["Kendaraan dinas diminta keluarga untuk berlibur.", "Meminjamkan", "Menolak dan menjelaskan bahwa itu fasilitas dinas", "Meminjamkan bila bensin diganti", "Meminta izin lisan rekan", "Menunda jawaban"], ["Anda dikritik atasan di depan rekan.", "Mendengarkan, memperbaiki, dan bila perlu berdiskusi secara pribadi", "Membantah", "Diam dan mogok", "Menyalahkan orang lain", "Menerima tanpa perubahan"], ["Ada kesempatan pelatihan di akhir pekan.", "Menolak", "Ikut bila diberi uang saku", "Mendaftar dan menerapkan hasilnya di kantor", "Ikut demi sertifikat", "Menyuruh rekan"], ["Rekan mengajak membahas ideologi yang ingin mengganti Pancasila.", "Ikut bergabung", "Mendengarkan saja", "Menghindarinya", "Menolak, mengingatkan, dan melapor bila ada kegiatan nyata", "Mendebatnya di media sosial"], ["Grup warga menyebarkan ujaran kebencian.", "Mengingatkan dengan santun dan melapor bila berlanjut", "Ikut menyebarkan", "Keluar grup saja", "Membalas dengan hinaan", "Membiarkan"], ["Anda melihat ajakan donasi untuk kelompok yang tidak jelas.", "Langsung menyumbang", "Menyebarkannya", "Memeriksa legalitas dan tujuannya sebelum bertindak", "Mengabaikan", "Menyumbang sedikit"], ["Kerabat mulai tertarik pada paham kekerasan.", "Menjauhinya", "Memarahinya", "Membiarkan", "Menunggu ia sadar", "Mengajaknya berdialog dan melibatkan keluarga serta pihak berwenang"], ["Anda diminta mendukung calon tertentu dalam pemilu.", "Ikut kampanye", "Menolak dan menjaga netralitas ASN", "Mendukung diam-diam", "Mengunggah dukungan", "Menghindar tanpa jawaban"], ["Warga berselisih soal pendirian kegiatan keagamaan.", "Mendorong dialog sesuai aturan dengan melibatkan tokoh dan aparat", "Memihak mayoritas", "Tidak peduli", "Menyebarkan videonya", "Meminta kegiatan dibatalkan"]], K = ["D", "A", "B", "D", "E", "C", "C", "D", "A", "B", "C", "D", "A", "B", "B", "C", "A", "C", "B", "C", "A", "C", "B", "B", "D", "B", "B", "A", "B", "C", "C", "A", "B", "D", "B", "B", "C", "B", "C", "D", "E", "D", "C", "B", "C", "D", "C", "A", "B", "D", "E", "B", "C", "D", "C", "D", "B", "C", "D", "B", "C", "C", "A", "D", "B", "BEACD", "DEBCA", "ADCEB", "CDEBA", "EDABC", "BCDAE", "DEBAC", "AEDCB", "CEBDA", "ECDAB", "BACED", "DEBCA", "ADCBE", "CEBAD", "EDBAC", "BDCAE", "AECDB", "CBEAD", "EDCBA", "BECAD", "AECBD", "CEADB", "EDBCA", "BCDAE", "DEABC", "ADECB", "CBDAE", "ECDBA", "BECAD", "AEDCB", "CEABD", "EDCBA", "BECDA", "AEDBC", "CBEDA", "EDCAB", "BEDCA", "AEBCD", "CDBEA", "DCBEA", "ACEDB", "CDEAB", "EDCAB", "BECDA", "AECDB"], DUR = 100 * 60e3, KEY = 'skd26';
+        const S = [['TWK', 0, 30, 65, 150], ['TIU', 30, 65, 80, 175], ['TKP', 65, 110, 166, 225]], L = 'ABCDE';
+        const m = document.getElementById('m'); let st = null, view = 'home', timer;
+        try { st = JSON.parse(localStorage.getItem(KEY)) } catch (e) { }
+        const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) { } };
+        const sub = i => S.find(s => i < s[2]);
+        const pts = i => { const a = st.ans[i]; if (a == null) return 0; return i < 65 ? (L[a] === K[i] ? 5 : 0) : 5 - K[i].indexOf(L[a]) };
+        const clock = () => { const s = Math.max(0, Math.ceil((st.end - Date.now()) / 1000)); return [s / 3600 | 0, s / 60 % 60 | 0, s % 60].map(x => String(x).padStart(2, '0')).join(':') };
+        function home() {
+            view = 'home'; const run = st && !st.done;
+            m.innerHTML = `<h1>Simulasi Ujian SKD CPNS 2026</h1><p>110 soal, 100 menit, formasi umum. Soal latihan, bukan soal resmi BKN.</p>
+<div class="box"><table><tr><th>Subtes</th><th>Soal</th><th>Ambang batas</th><th>Maksimal</th></tr>${S.map(s => `<tr><td>${s[0]}</td><td>${s[2] - s[1]}</td><td>${s[3]}</td><td>${s[4]}</td></tr>`).join('')}</table></div>
+<div class="box">TWK dan TIU: benar 5, salah atau kosong 0. TKP: 1 sampai 5, kosong 0 (bobot TKP di sini perkiraan). Lulus ambang batas jika ketiga subtes terpenuhi. Waktu terus berjalan meski halaman ditutup.</div>
+<div class="row">${run ? '<button class="p" data-do="resume">Lanjutkan ujian</button>' : ''}<button class="${run ? '' : 'p'}" data-do="start">Mulai ujian baru</button>${st && st.done ? '<button data-do="result">Lihat hasil terakhir</button>' : ''}</div>`
+        }
+        function exam() {
+            view = 'exam'; const i = st.i, q = Q[i], n = Object.keys(st.ans).length;
+            m.innerHTML = `<div class="top row sp"><span>${sub(i)[0]} · terjawab ${n}/110</span><span id="t">${clock()}</span><button data-do="ask">Selesai</button></div>
+<div id="c"></div><div class="box"><p><b>Soal ${i + 1}.</b> ${q[0]}</p>${q.slice(1).map((o, j) => `<button class="opt ${st.ans[i] === j ? 's' : ''}" data-a="${j}"><b>${L[j]}</b><span>${o}</span></button>`).join('')}</div>
+<div class="row sp"><button data-go="${i - 1}">Sebelumnya</button><button data-do="flag">${st.flag[i] ? 'Hapus tanda ragu' : 'Tandai ragu'}</button><button class="p" data-go="${i + 1}">Berikutnya</button></div>
+<div class="box nav">${Q.map((_, j) => `<button data-go="${j}" class="${st.flag[j] ? 'f' : st.ans[j] != null ? 'a' : ''} ${j === i ? 'c' : ''}">${j + 1}</button>`).join('')}</div>`
+        }
+        function result() {
+            view = 'result'; const sc = S.map(s => { let t = 0; for (let i = s[1]; i < s[2]; i++)t += pts(i); return t }), all = sc.every((v, k) => v >= S[k][3]);
+            m.innerHTML = `<h1>Nilai akhir: ${sc[0] + sc[1] + sc[2]} dari 550</h1><p class="${all ? 'ok' : 'no'}">${all ? 'Memenuhi nilai ambang batas' : 'Belum memenuhi nilai ambang batas'}</p>
+<div class="box"><table><tr><th>Subtes</th><th>Nilai</th><th>Minimal</th><th>Keterangan</th></tr>${S.map((s, k) => `<tr><td>${s[0]}</td><td>${sc[k]}</td><td>${s[3]}</td><td class="${sc[k] >= s[3] ? 'ok' : 'no'}">${sc[k] >= s[3] ? 'Memenuhi' : 'Kurang ' + (s[3] - sc[k])}</td></tr>`).join('')}</table></div>
+<p>Memenuhi ambang batas belum berarti lolos ke SKB, karena masih ada pemeringkatan.</p><button data-do="home">Kembali ke menu</button>
+<h2>Pembahasan kunci</h2>${Q.map((q, i) => { const a = st.ans[i], best = K[i][0]; return `<div class="box"><p>${i + 1}. ${q[0]}</p>Jawaban Anda: ${a == null ? 'kosong' : L[a] + '. ' + q[a + 1]}<br>${i < 65 ? 'Kunci' : 'Nilai tertinggi'}: ${best}. ${q[L.indexOf(best) + 1]}<br><span class="${pts(i) === 5 ? 'ok' : 'no'}">${pts(i)} poin</span></div>` }).join('')}`; scrollTo(0, 0)
+        }
+        function finish() { clearInterval(timer); st.done = true; save(); result() }
+        function run() { clearInterval(timer); timer = setInterval(() => { if (Date.now() >= st.end) finish(); else if (view === 'exam') document.getElementById('t').textContent = clock() }, 500); if (Date.now() >= st.end) finish(); else exam() }
+        m.onclick = e => {
+            const b = e.target.closest('button'); if (!b) return; const { do: d, go, a } = b.dataset;
+            if (a != null) { st.ans[st.i] = +a; save(); exam() }
+            else if (go != null) { st.i = Math.min(109, Math.max(0, +go)); save(); exam(); scrollTo(0, 0) }
+            else if (d === 'start') { if (st && !st.done && !b.dataset.y) { b.dataset.y = 1; b.textContent = 'Ketuk lagi untuk menghapus ujian berjalan'; return } st = { i: 0, ans: {}, flag: {}, end: Date.now() + DUR }; save(); run() }
+            else if (d === 'resume') run(); else if (d === 'result') result(); else if (d === 'home') home();
+            else if (d === 'flag') { st.flag[st.i] = !st.flag[st.i]; save(); exam() }
+            else if (d === 'ask') { document.getElementById('c').innerHTML = `<div class="box">Akhiri ujian? ${110 - Object.keys(st.ans).length} soal belum dijawab. <div class="row"><button class="p" data-do="end">Akhiri dan nilai</button><button data-do="resume">Kembali mengerjakan</button></div></div>`; scrollTo(0, 0) }
+            else if (d === 'end') finish()
+        };
+        home();
+    </script>
+</body>
+
+</html>
